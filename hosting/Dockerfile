@@ -1,7 +1,7 @@
-# Serves site/ as it stands. There is nothing to compile here, so one stage is
-# enough: site/ is built by scripts/build-site.mjs and committed.
+# Serves the static site rendered by scripts/render-site.mjs into site/. There
+# is nothing to compile here, so one stage is enough.
 FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
-# The base image lags behind Alpine's security fixes, and the scan in deploy.yml
+# The base image lags behind Alpine's security fixes, and the image scan
 # blocks on them.
 USER root
 RUN apk upgrade --no-cache
@@ -9,6 +9,8 @@ USER 101
 COPY hosting/nginx.conf /etc/nginx/conf.d/default.conf
 COPY site /usr/share/nginx/html
 COPY hosting/well-known /usr/share/nginx/html/.well-known
+# Mail signatures load this logo by URL, so its path must never change.
+COPY hosting/signature /usr/share/nginx/html/signature
 # A broken config fails here instead of in a revision that never starts.
 RUN nginx -t
 EXPOSE 8080
