@@ -1,3 +1,5 @@
 .DS_Store
 Thumbs.db
 *.zip
+# Rendered by scripts/render-site.mjs, never committed
+site/
